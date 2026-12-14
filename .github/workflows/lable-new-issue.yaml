@@ -5,18 +5,18 @@ on:
     types: [opened]
 
 jobs:
-  label=issues:
-    run-on: ubuntu-latest
+  label-issues:
+    runs-on: ubuntu-latest
     permissions:
       issues: write
       contents: read
     
     steps:
-    -name: checkout repository
-     uses: actions/checkout@v6
-    -name: add triage label
-     evn:
-        GH-token ${{secrets.GITHUB_TOKEN}}
+    - name: checkout repository
+      uses: actions/checkout@v6
+    - name: add triage label
+      env:
+        GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
         ISSUE_NUMBER: ${{github.event.issues.number}}
-        LABLE: "triange"
-     run: gh issue edit $ISSUE_NUMBER" --add-label "$"
+        LABEL: "triage"
+      run: gh issue edit $ISSUE_NUMBER --add-label "$LABEL"
